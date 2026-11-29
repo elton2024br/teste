@@ -8,10 +8,31 @@ import shutil
 
 from check_intro import Emulator
 from check_starters import press_a
-from check_defeat_recovery import snapshot
+from check_defeat_recovery import dismiss, snapshot
 from check_second_habitat import key_items, party_health
 from party_recovery import (apply_two_member_recovery_fixture,
                             assert_party_fully_recovered, party_identities)
+
+
+def visit_pantanal_resident(emu, symbols, shot):
+    """Read the habitat dialogue and return to the campaign axis."""
+    assert snapshot(emu, symbols)["position"] == [5, 9]
+    emu.send("run 16 16\nrun 0 180")
+    assert snapshot(emu, symbols)["position"] == [6, 9]
+    assert emu.read(symbols["sLockFieldControls"]) != 0
+    dismiss(emu)
+    emu.send("run 16 48\nrun 0 60\nrun 64 4\nrun 0 30\n"
+             + press_a(1, 180))
+    assert snapshot(emu, symbols)["position"] == [9, 9]
+    assert emu.read(symbols["sLockFieldControls"]) != 0
+    emu.send(f"shot {shot}")
+    dismiss(emu)
+    emu.send("run 32 48\nrun 0 180")
+    assert snapshot(emu, symbols)["position"] == [6, 9]
+    assert emu.read(symbols["sLockFieldControls"]) != 0
+    dismiss(emu)
+    emu.send("run 32 16\nrun 0 60\nrun 64 4\nrun 0 30")
+    assert snapshot(emu, symbols)["position"] == [5, 9]
 
 
 def campaign_flag_bytes(emu, symbols):
@@ -83,6 +104,7 @@ def check(args):
         entered = snapshot(emu, symbols)
         assert entered["map"] == "3/22" and entered["position"] == [5, 9], entered
         emu.send(f"shot {args.output / 'pantanal-entry.ppm'}")
+        visit_pantanal_resident(emu, symbols, args.output / "pantanal-resident.ppm")
 
         emu.send(press_a(2, 180))
         cycles = fight_pantanal_agent(

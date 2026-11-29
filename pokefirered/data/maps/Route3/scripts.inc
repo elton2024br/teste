@@ -63,6 +63,10 @@ Amazon_EventScript_EnterPantanal::
 	waitstate
 	end
 
+Amazon_EventScript_AtlanticRanger::
+	msgbox Amazon_Text_AtlanticRanger, MSGBOX_NPC
+	end
+
 Route3_EventScript_Youngster::
 	msgbox Route3_Text_TunnelFromCeruleanTiring, MSGBOX_NPC
 	end

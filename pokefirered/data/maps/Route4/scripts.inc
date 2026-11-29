@@ -66,8 +66,8 @@ Amazon_EventScript_EnterRareLands::
 Route4_EventScript_Unused::
 	end
 
-Route4_EventScript_Woman::
-	msgbox Route4_Text_TrippedOverGeodude, MSGBOX_NPC
+Amazon_EventScript_PantanalResident::
+	msgbox Amazon_Text_PantanalResident, MSGBOX_NPC
 	end
 
 Route4_EventScript_MtMoonSign::

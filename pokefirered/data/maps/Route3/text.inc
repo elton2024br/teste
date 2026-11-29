@@ -4,6 +4,10 @@ Route3_Text_TunnelFromCeruleanTiring::
     .string "That tunnel from CERULEAN takes a\n"
     .string "lot out of you!$"
 
+Amazon_Text_AtlanticRanger::
+	.string "O Mico-leao busca abrigo.\n"
+	.string "Proteja a Pedra da Mata!$"
+
 Route3_Text_ColtonIntro::
     .string "Hey!\n"
     .string "I saw you in VIRIDIAN FOREST!$"

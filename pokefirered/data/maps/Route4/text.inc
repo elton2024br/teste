@@ -1,6 +1,6 @@
-Route4_Text_TrippedOverGeodude::
-    .string "Ouch! I tripped over a rocky\n"
-    .string "POKéMON, GEODUDE!$"
+Amazon_Text_PantanalResident::
+	.string "O Tuiuiu vigia as cheias.\n"
+	.string "Proteja a Pedra das Cheias!$"
 
 Route4_Text_CrissyIntro::
     .string "I came to MT. MOON in search of\n"
