@@ -8,10 +8,25 @@ import shutil
 
 from check_intro import Emulator
 from check_starters import press_a
-from check_defeat_recovery import snapshot
+from check_defeat_recovery import dismiss, snapshot
 from check_second_habitat import key_items, party_health
 from party_recovery import (apply_two_member_recovery_fixture,
                             assert_party_fully_recovered, party_identities)
+
+
+def visit_caatinga_sign(emu, symbols, shot):
+    """Read the Caatinga sign and return to the campaign axis."""
+    assert snapshot(emu, symbols)["position"] == [23, 9]
+    emu.send("run 32 64\nrun 0 45\nrun 64 16\nrun 0 45\n"
+             "run 64 4\nrun 0 30\n" + press_a(1, 180))
+    assert snapshot(emu, symbols)["position"] == [19, 8]
+    assert emu.read(symbols["sLockFieldControls"]) != 0
+    emu.send(f"shot {shot}")
+    dismiss(emu)
+    assert emu.read(symbols["sLockFieldControls"]) == 0
+    emu.send("run 128 16\nrun 0 45\nrun 16 64\nrun 0 45\n"
+             "run 64 4\nrun 0 30")
+    assert snapshot(emu, symbols)["position"] == [23, 9]
 
 
 def fight_caatinga_agent(emu, symbols, battle_shot=None, switch_handlers=None,
@@ -76,6 +91,7 @@ def check(args):
         entered = snapshot(emu, symbols)
         assert entered["map"] == "3/2" and entered["position"] == [23, 9], entered
         emu.send(f"shot {args.output / 'caatinga-entry.ppm'}")
+        visit_caatinga_sign(emu, symbols, args.output / "caatinga-sign-objective.ppm")
 
         emu.send(press_a(2, 180))
         cycles = fight_caatinga_agent(
@@ -102,6 +118,7 @@ def check(args):
         assert emu.read(symbols["sLockFieldControls"]) == 0
         assert party_identities(emu, symbols) == identities
         emu.send(f"shot {args.output / 'drought-stone.ppm'}")
+        visit_caatinga_sign(emu, symbols, args.output / "caatinga-sign-atlantic.ppm")
 
         emu.send("run 8 12\nrun 0 60\n" + "run 128 12\nrun 0 20\n" * 3
                  + "run 1 12\nrun 0 240\nrun 1 12\nrun 0 240\n"

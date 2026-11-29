@@ -38,6 +38,21 @@ def party_health(emu, symbols):
     return result
 
 
+def visit_cerrado_sign(emu, symbols, shot):
+    """Read the Cerrado sign and return to the campaign axis."""
+    assert snapshot(emu, symbols)["position"] == [11, 71]
+    emu.send("run 32 64\nrun 0 45\nrun 128 16\nrun 0 45\n"
+             "run 128 4\nrun 0 30\n" + press_a(1, 180))
+    assert snapshot(emu, symbols)["position"] == [7, 72]
+    assert emu.read(symbols["sLockFieldControls"]) != 0
+    emu.send(f"shot {shot}")
+    dismiss(emu)
+    assert emu.read(symbols["sLockFieldControls"]) == 0
+    emu.send("run 64 16\nrun 0 45\nrun 16 64\nrun 0 45\n"
+             "run 64 4\nrun 0 30")
+    assert snapshot(emu, symbols)["position"] == [11, 71]
+
+
 def fight_cerrado_agent(emu, symbols, battle_shot=None, switch_handlers=None,
                         battle_stats=None):
     captured = False
@@ -108,6 +123,7 @@ def check(args):
         emu.send("run 64 300\nrun 0 60")
         assert snapshot(emu, symbols)["position"] == [11, 71]
         emu.send(f"shot {args.output / 'cerrado-entry.ppm'}")
+        visit_cerrado_sign(emu, symbols, args.output / "cerrado-sign-objective.ppm")
 
         emu.send(press_a(2, 180))
         cycles = fight_cerrado_agent(emu, symbols, args.output / "cerrado-battle.ppm")
@@ -132,6 +148,7 @@ def check(args):
         assert emu.read(symbols["sLockFieldControls"]) == 0
         assert party_identities(emu, symbols) == identities
         emu.send(f"shot {args.output / 'root-stone.ppm'}")
+        visit_cerrado_sign(emu, symbols, args.output / "cerrado-sign-caatinga.ppm")
 
         # Ordinary in-game save, then Continue in a new emulator process.
         emu.send("run 8 12\nrun 0 60\n" + "run 128 12\nrun 0 20\n" * 3

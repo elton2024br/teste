@@ -1,6 +1,10 @@
-Route2_Text_RouteSign::
-    .string "ROUTE 2\n"
-    .string "VIRIDIAN CITY - PEWTER CITY$"
+Route2_Text_CerradoSignBeforeRoots::
+	.string "CAMPO CERRADO\n"
+	.string "PROTEJA A PEDRA DAS RAIZES.$"
+
+Route2_Text_CerradoSignAfterRoots::
+	.string "CAMPO CERRADO\n"
+	.string "CAATINGA: SIGA AO NORTE.$"
 
 Route2_Text_DiglettsCave::
     .string "DIGLETT'S CAVE$"

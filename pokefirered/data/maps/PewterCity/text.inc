@@ -83,8 +83,13 @@ PewterCity_Text_CallPoliceIfInfoOnThieves::
     .string "Please call the PEWTER POLICE if\n"
     .string "you have any information.$"
 
-PewterCity_Text_MuseumOfScience::
-    .string "PEWTER MUSEUM OF SCIENCE$"
+PewterCity_Text_CaatingaSignBeforeDrought::
+	.string "CAATINGA\n"
+	.string "PROTEJA A PEDRA DA SECA.$"
+
+PewterCity_Text_CaatingaSignAfterDrought::
+	.string "CAATINGA\n"
+	.string "MATA ATLANTICA AO LESTE.$"
 
 PewterCity_Text_GymSign::
     .string "PEWTER CITY POKéMON GYM\n"

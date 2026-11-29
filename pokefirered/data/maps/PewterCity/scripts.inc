@@ -699,7 +699,12 @@ PewterCity_EventScript_PoliceNotice::
 	end
 
 PewterCity_EventScript_MuseumSign::
-	msgbox PewterCity_Text_MuseumOfScience, MSGBOX_SIGN
+	goto_if_set FLAG_AMAZON_DROUGHT_STONE, PewterCity_EventScript_CaatingaSignAfterDrought
+	msgbox PewterCity_Text_CaatingaSignBeforeDrought, MSGBOX_SIGN
+	end
+
+PewterCity_EventScript_CaatingaSignAfterDrought::
+	msgbox PewterCity_Text_CaatingaSignAfterDrought, MSGBOX_SIGN
 	end
 
 PewterCity_EventScript_GymSign::
