@@ -10,7 +10,7 @@ from check_intro import Emulator
 from check_starters import press_a
 from check_defeat_recovery import snapshot
 from check_second_habitat import key_items, party_health
-from party_recovery import party_identities
+from party_recovery import active_battle_health, party_identities
 
 
 def campaign_flag_bytes(emu, symbols):
@@ -18,12 +18,19 @@ def campaign_flag_bytes(emu, symbols):
     return tuple(emu.read(block1 + offset) for offset in (0xF75, 0xF76, 0xF77, 0xF78))
 
 
-def fight_tio_sam(emu, symbols, battle_shot=None):
+def fight_tio_sam(emu, symbols, battle_shot=None, battle_stats=None):
     captured = False
     for cycle in range(260):
         handler = emu.read(symbols["gBattlerControllerFuncs"], 32) & ~1
         if handler == symbols["HandleInputChooseMove"]:
             assert emu.read(symbols["gMoveSelectionCursor"]) == 0
+            if battle_stats is not None:
+                battle_stats["move_selections"] = (
+                    battle_stats.get("move_selections", 0) + 1
+                )
+                battle_stats["last_move_selection_health"] = active_battle_health(
+                    emu, symbols
+                )
             if battle_shot is not None and not captured:
                 emu.send(f"shot {battle_shot}")
                 captured = True
@@ -170,8 +177,10 @@ def check(args):
         inspect_marker(emu, symbols, 16, args.output / "forest-marker.ppm")
         emu.send("run 64 4\nrun 0 30")
         emu.send(press_a(2, 180))
+        battle_stats = {"move_selections": 0}
         cycles = fight_tio_sam(
-            emu, symbols, args.output / "tio-sam-battle.ppm"
+            emu, symbols, args.output / "tio-sam-battle.ppm",
+            battle_stats=battle_stats,
         )
         for _ in range(14):
             if campaign_flag_bytes(emu, symbols)[3] & 0x04:
@@ -269,6 +278,8 @@ def check(args):
         initial_party_health=initial_health,
         entered=entered,
         battle_input_cycles=cycles,
+        battle_move_selections=battle_stats["move_selections"],
+        last_move_selection_health=battle_stats["last_move_selection_health"],
         ended=ended,
         ended_flag_bytes=list(ended_flags),
         continued=continued,

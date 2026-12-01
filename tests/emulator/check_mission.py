@@ -7,11 +7,12 @@ from pathlib import Path
 from check_intro import Emulator
 from check_starters import bootstrap, press_a
 from check_defeat_recovery import dismiss, reach_control, snapshot
+from party_recovery import active_battle_health
 
 PARTNERS = {'capivagua': (0, 1), 'ararafogo': (1, 2), 'tatupedra': (2, 0)}
 
 
-def fight(emu, symbols):
+def fight(emu, symbols, battle_stats=None):
     # All starters begin with their elemental attack in slot 1. Resolve the
     # unique move-input handler, avoiding duplicate static action-handler names.
     for cycle in range(300):
@@ -19,6 +20,11 @@ def fight(emu, symbols):
         if handler == symbols['HandleInputChooseMove']:
             cursor = emu.read(symbols['gMoveSelectionCursor'])
             assert cursor in (0, 1), cursor
+            if battle_stats is not None:
+                battle_stats['move_selections'] += 1
+                battle_stats['last_move_selection_health'] = active_battle_health(
+                    emu, symbols
+                )
             if cursor == 0:
                 emu.send('run 16 12\nrun 0 20')
         emu.send(press_a(1, 90))
@@ -52,7 +58,8 @@ def check(args):
             assert snapshot(emu, symbols) == initial, 'control unlocked before victory'
             dismiss(emu)
             emu.send('run 32 16\nrun 0 30\nrun 32 4\nrun 0 30\n' + press_a(4, 300))
-            cycles = fight(emu, symbols)
+            battle_stats = {'move_selections': 0}
+            cycles = fight(emu, symbols, battle_stats)
             victory = snapshot(emu, symbols)
             assert victory['flags'] == 3 and victory['keyitem'] == 0, victory
             emu.send('run 16 16\nrun 0 30\nrun 64 4\nrun 0 30\n' + press_a(4))
@@ -92,6 +99,9 @@ def check(args):
         finally:
             emu.close()
         cases.append(dict(partner=name, result='PASS', battle_input_cycles=cycles,
+                          battle_move_selections=battle_stats['move_selections'],
+                          last_move_selection_health=
+                          battle_stats['last_move_selection_health'],
                           initial=initial, victory=victory, opened=opened, stone=stone,
                           before_save=before, continued=continued, save_bytes=save.stat().st_size))
         print(name + ': mission/save/Continue PASS', flush=True)

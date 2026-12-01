@@ -1,87 +1,37 @@
 {
-  "scope": "Regression matrix for natural victories through all five habitats and the ending. Input-cycle spread is a coarse regression guard, not a certification of final balance or optimal strategy.",
+  "scope": "Regression matrix for natural victories through all five habitats and the ending. Input-cycle spread, selected moves and HP at the last move selection are regression guards for the exercised deterministic strategies, not a certification of final balance or optimal play.",
   "result": "PASS",
-  "rom_sha1": "ec006d38d2b7b347de84ae70c9b7fba9ce0ab32a",
-  "partners": [
-    "capivagua",
-    "ararafogo",
-    "tatupedra"
-  ],
+  "rom_sha1": "854179c513e07171c14c33fbeb579db4fa998bef",
+  "partners": ["capivagua", "ararafogo", "tatupedra"],
   "max_cycle_spread": 20,
+  "min_remaining_health_percent": 25,
   "battle_input_cycles": {
-    "capivagua": {
-      "mission": 48,
-      "second": 31,
-      "third": 34,
-      "fourth": 53,
-      "fifth": 52,
-      "ending": 51
-    },
-    "ararafogo": {
-      "mission": 66,
-      "second": 31,
-      "third": 40,
-      "fourth": 45,
-      "fifth": 52,
-      "ending": 41
-    },
-    "tatupedra": {
-      "mission": 56,
-      "second": 32,
-      "third": 34,
-      "fourth": 53,
-      "fifth": 49,
-      "ending": 47
-    }
+    "capivagua": {"mission": 40, "second": 35, "third": 34, "fourth": 54, "fifth": 46, "ending": 50},
+    "ararafogo": {"mission": 52, "second": 35, "third": 40, "fourth": 46, "fifth": 45, "ending": 36},
+    "tatupedra": {"mission": 48, "second": 36, "third": 34, "fourth": 54, "fifth": 48, "ending": 41}
   },
+  "battle_move_selections": {
+    "capivagua": {"mission": 3, "second": 3, "third": 3, "fourth": 6, "fifth": 4, "ending": 6},
+    "ararafogo": {"mission": 6, "second": 3, "third": 4, "fourth": 4, "fifth": 4, "ending": 3},
+    "tatupedra": {"mission": 4, "second": 3, "third": 3, "fourth": 5, "fifth": 4, "ending": 4}
+  },
+  "last_move_selection_health": {
+    "capivagua": {"mission": [19, 21], "second": [18, 21], "third": [18, 24], "fourth": [9, 24], "fifth": [17, 26], "ending": [16, 26]},
+    "ararafogo": {"mission": [11, 19], "second": [13, 19], "third": [15, 21], "fourth": [16, 21], "fifth": [8, 23], "ending": [16, 23]},
+    "tatupedra": {"mission": [18, 22], "second": [19, 22], "third": [17, 24], "fourth": [18, 24], "fifth": [17, 27], "ending": [21, 27]}
+  },
+  "remaining_health_percent": {
+    "capivagua": {"mission": 90, "second": 85, "third": 75, "fourth": 37, "fifth": 65, "ending": 61},
+    "ararafogo": {"mission": 57, "second": 68, "third": 71, "fourth": 76, "fifth": 34, "ending": 69},
+    "tatupedra": {"mission": 81, "second": 86, "third": 70, "fourth": 75, "fifth": 62, "ending": 77}
+  },
+  "minimum_observed_health": {"partner": "ararafogo", "stage": "fifth", "hp": 8, "max_hp": 23, "percent": 34},
   "stages": {
-    "mission": {
-      "cycles": {
-        "capivagua": 48,
-        "ararafogo": 66,
-        "tatupedra": 56
-      },
-      "spread": 18
-    },
-    "second": {
-      "cycles": {
-        "capivagua": 31,
-        "ararafogo": 31,
-        "tatupedra": 32
-      },
-      "spread": 1
-    },
-    "third": {
-      "cycles": {
-        "capivagua": 34,
-        "ararafogo": 40,
-        "tatupedra": 34
-      },
-      "spread": 6
-    },
-    "fourth": {
-      "cycles": {
-        "capivagua": 53,
-        "ararafogo": 45,
-        "tatupedra": 53
-      },
-      "spread": 8
-    },
-    "fifth": {
-      "cycles": {
-        "capivagua": 52,
-        "ararafogo": 52,
-        "tatupedra": 49
-      },
-      "spread": 3
-    },
-    "ending": {
-      "cycles": {
-        "capivagua": 51,
-        "ararafogo": 41,
-        "tatupedra": 47
-      },
-      "spread": 10
-    }
+    "mission": {"cycles": {"capivagua": 40, "ararafogo": 52, "tatupedra": 48}, "spread": 12},
+    "second": {"cycles": {"capivagua": 35, "ararafogo": 35, "tatupedra": 36}, "spread": 1},
+    "third": {"cycles": {"capivagua": 34, "ararafogo": 40, "tatupedra": 34}, "spread": 6},
+    "fourth": {"cycles": {"capivagua": 54, "ararafogo": 46, "tatupedra": 54}, "spread": 8},
+    "fifth": {"cycles": {"capivagua": 46, "ararafogo": 45, "tatupedra": 48}, "spread": 3},
+    "ending": {"cycles": {"capivagua": 50, "ararafogo": 36, "tatupedra": 41}, "spread": 14}
   }
 }

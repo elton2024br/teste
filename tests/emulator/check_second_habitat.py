@@ -10,7 +10,8 @@ from check_intro import Emulator
 from check_starters import press_a
 from check_defeat_recovery import dismiss, snapshot
 from party_recovery import (apply_two_member_recovery_fixture,
-                            assert_party_fully_recovered, party_identities)
+                            assert_party_fully_recovered, active_battle_health,
+                            party_identities)
 
 
 def key_items(emu, symbols):
@@ -66,6 +67,13 @@ def fight_cerrado_agent(emu, symbols, battle_shot=None, switch_handlers=None,
             continue
         if handler == symbols["HandleInputChooseMove"]:
             assert emu.read(symbols["gMoveSelectionCursor"]) == 0
+            if battle_stats is not None:
+                battle_stats["move_selections"] = (
+                    battle_stats.get("move_selections", 0) + 1
+                )
+                battle_stats["last_move_selection_health"] = active_battle_health(
+                    emu, symbols
+                )
             if battle_shot is not None and not captured:
                 emu.send(f"shot {battle_shot}")
                 captured = True
@@ -126,7 +134,11 @@ def check(args):
         visit_cerrado_sign(emu, symbols, args.output / "cerrado-sign-objective.ppm")
 
         emu.send(press_a(2, 180))
-        cycles = fight_cerrado_agent(emu, symbols, args.output / "cerrado-battle.ppm")
+        battle_stats = {"move_selections": 0}
+        cycles = fight_cerrado_agent(
+            emu, symbols, args.output / "cerrado-battle.ppm",
+            battle_stats=battle_stats,
+        )
         for _ in range(8):
             if snapshot(emu, symbols)["flags"] & 0x20:
                 break
@@ -188,6 +200,8 @@ def check(args):
         initial=initial,
         entered=entered,
         battle_input_cycles=cycles,
+        battle_move_selections=battle_stats["move_selections"],
+        last_move_selection_health=battle_stats["last_move_selection_health"],
         rewarded=rewarded,
         continued=continued,
         healed_party=healed,

@@ -270,9 +270,19 @@ static const struct TrainerMonNoItemDefaultMoves sParty_YoungsterBen2[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_BugCatcherRick[] = {
-    {.iv = 0, .lvl = 4, .species = SPECIES_CHARMANDER},
-    {.iv = 0, .lvl = 4, .species = SPECIES_BULBASAUR},
+static const struct TrainerMonNoItemCustomMoves sParty_BugCatcherRick[] = {
+    {
+        .iv = 0,
+        .lvl = 2,
+        .species = SPECIES_CHARMANDER,
+        .moves = {MOVE_PECK, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+    },
+    {
+        .iv = 0,
+        .lvl = 4,
+        .species = SPECIES_BULBASAUR,
+        .moves = {MOVE_TACKLE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+    },
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_BugCatcherDoug[] = {
@@ -10447,7 +10457,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_BugCatcherColton2[] = {
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_BugCatcherColton3[] = {
-    {.iv = 0, .lvl = 6, .species = SPECIES_LEDYBA},
+    {.iv = 0, .lvl = 5, .species = SPECIES_LEDYBA},
 };
 
 static const struct TrainerMonNoItemCustomMoves sParty_BugCatcherColton4[] = {

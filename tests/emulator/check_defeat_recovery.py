@@ -178,5 +178,6 @@ if __name__ == '__main__':
     for name in ['runner', 'rom', 'symbols', 'output']:
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--partner', choices=PARTNERS, default='ararafogo')
-    parser.add_argument('--strategy', choices=['first-attack', 'trainer-balls'], default='first-attack')
+    parser.add_argument('--strategy', choices=['first-attack', 'trainer-balls'],
+                        default='trainer-balls')
     check(parser.parse_args())

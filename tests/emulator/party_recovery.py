@@ -81,6 +81,15 @@ def party_identities(emu, symbols):
     return result
 
 
+def active_battle_health(emu, symbols):
+    """Return current/max HP for the player's active battler in a single battle."""
+    base = symbols["gBattleMons"]
+    hp = emu.read(base + 0x28, 32) & 0xFFFF
+    max_hp = emu.read(base + 0x2C, 32) & 0xFFFF
+    assert 0 < hp <= max_hp, (hp, max_hp)
+    return [hp, max_hp]
+
+
 def _max_pp(emu, symbols, move, bonus):
     # agbcc pads this nine-byte C struct to a twelve-byte array stride.
     base = emu.read(symbols["gBattleMoves"] + move * 12 + 4)

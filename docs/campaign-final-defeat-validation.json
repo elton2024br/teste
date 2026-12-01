@@ -1,36 +1,12 @@
 {
-  "rom_sha1": "d0955a510c864327d5c57ccc07eb9fdf2da4cd98",
+  "rom_sha1": "854179c513e07171c14c33fbeb579db4fa998bef",
   "result": "PASS",
   "fixture_writes": true,
   "fixture": "Party slot 0 current HP set to 1; no flags, items, partner, opponent or outcome written.",
   "cases": [
-    {
-      "partner": "capivagua",
-      "loss_input_cycles": 18,
-      "battle_outcome_loss": 2,
-      "recovered_party_health": [[26, 26]],
-      "recovered_flag_bytes": [255, 0, 224, 1],
-      "win_input_cycles_after_retry": 51,
-      "final_flag_bytes": [255, 0, 224, 7]
-    },
-    {
-      "partner": "ararafogo",
-      "loss_input_cycles": 18,
-      "battle_outcome_loss": 2,
-      "recovered_party_health": [[23, 23]],
-      "recovered_flag_bytes": [255, 0, 224, 1],
-      "win_input_cycles_after_retry": 45,
-      "final_flag_bytes": [255, 0, 224, 7]
-    },
-    {
-      "partner": "tatupedra",
-      "loss_input_cycles": 18,
-      "battle_outcome_loss": 2,
-      "recovered_party_health": [[27, 27]],
-      "recovered_flag_bytes": [255, 0, 224, 1],
-      "win_input_cycles_after_retry": 51,
-      "final_flag_bytes": [255, 0, 224, 7]
-    }
+    {"partner": "capivagua", "loss_input_cycles": 18, "battle_outcome_loss": 2, "recovered_party_health": [[26, 26]], "recovered_flag_bytes": [255, 0, 224, 1], "win_input_cycles_after_retry": 46, "final_flag_bytes": [255, 0, 224, 7]},
+    {"partner": "ararafogo", "loss_input_cycles": 18, "battle_outcome_loss": 2, "recovered_party_health": [[23, 23]], "recovered_flag_bytes": [255, 0, 224, 1], "win_input_cycles_after_retry": 40, "final_flag_bytes": [255, 0, 224, 7]},
+    {"partner": "tatupedra", "loss_input_cycles": 18, "battle_outcome_loss": 2, "recovered_party_health": [[27, 27]], "recovered_flag_bytes": [255, 0, 224, 1], "win_input_cycles_after_retry": 40, "final_flag_bytes": [255, 0, 224, 7]}
   ],
   "assertions": {
     "five_stones_preserved_after_loss": true,

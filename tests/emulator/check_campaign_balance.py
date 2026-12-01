@@ -54,6 +54,14 @@ def check(args):
         partner: {"mission": mission_cases[partner]["battle_input_cycles"]}
         for partner in PARTNERS
     }
+    move_selections = {
+        partner: {"mission": mission_cases[partner]["battle_move_selections"]}
+        for partner in PARTNERS
+    }
+    remaining_health = {
+        partner: {"mission": mission_cases[partner]["last_move_selection_health"]}
+        for partner in PARTNERS
+    }
     for case in mission_cases.values():
         assert case["result"] == "PASS", case
 
@@ -72,6 +80,8 @@ def check(args):
             assert result["partner"] == partner, result
             assert result["rom_sha1"] == rom_hash, result
             cycles[partner][stage] = result["battle_input_cycles"]
+            move_selections[partner][stage] = result["battle_move_selections"]
+            remaining_health[partner][stage] = result["last_move_selection_health"]
             current[partner] = output
         previous = current
 
@@ -85,6 +95,26 @@ def check(args):
             "spread": spread,
         }
 
+    health_percentages = {}
+    minimum_health = None
+    for partner in PARTNERS:
+        health_percentages[partner] = {}
+        for stage, (hp, max_hp) in remaining_health[partner].items():
+            percentage = hp * 100 // max_hp
+            assert percentage >= args.min_remaining_health_percent, (
+                partner, stage, hp, max_hp, percentage
+            )
+            health_percentages[partner][stage] = percentage
+            candidate = {
+                "partner": partner,
+                "stage": stage,
+                "hp": hp,
+                "max_hp": max_hp,
+                "percent": percentage,
+            }
+            if minimum_health is None or percentage < minimum_health["percent"]:
+                minimum_health = candidate
+
     report = {
         "scope": (
             "Regression matrix for natural victories through all five habitats and "
@@ -95,7 +125,12 @@ def check(args):
         "rom_sha1": rom_hash,
         "partners": list(PARTNERS),
         "max_cycle_spread": args.max_cycle_spread,
+        "min_remaining_health_percent": args.min_remaining_health_percent,
         "battle_input_cycles": cycles,
+        "battle_move_selections": move_selections,
+        "last_move_selection_health": remaining_health,
+        "remaining_health_percent": health_percentages,
+        "minimum_observed_health": minimum_health,
         "stages": stage_spreads,
     }
     with (args.output / "results.json").open("w", encoding="utf-8") as handle:
@@ -111,6 +146,10 @@ def main():
     parser.add_argument(
         "--max-cycle-spread", type=int, default=20,
         help="maximum accepted difference between partners in one battle stage",
+    )
+    parser.add_argument(
+        "--min-remaining-health-percent", type=int, default=25,
+        help="minimum HP percentage before the final selected move",
     )
     check(parser.parse_args())
 
