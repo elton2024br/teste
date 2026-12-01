@@ -60,7 +60,7 @@ python3 tests/emulator/check_capture.py \
 
 Use uma pasta vazia. O cenário gravado começa um jogo novo com Capivágua, recebe as cinco cápsulas, encontra Tatupedra de nível 3 na grama da Route1, enfraquece com Tackle e tenta capturar pela bolsa. Exige `B_OUTCOME_CAUGHT`, equipe com dois animais e redução das cápsulas igual ao número de lançamentos. Salva pelo menu e reabre Continue em outro processo, conferindo equipe, nome/nível da captura, cápsulas, flags e posição. Nenhum item, criatura, HP, RNG ou resultado é injetado; estados do emulador não são usados no teste.
 
-Esse é um caso com entradas e pausas fixas, dependente do build e do ritmo atual do RNG. O padrão usa Capivágua e encontra Tatupedra nível 3; `--partner ararafogo` seleciona Ararafogo e encontra Tatupedra nível 2. `--partner tatupedra --capture-delay-frames 90` usa Mud-Slap, espera normalmente 90 frames e captura Ararafogo nível 4. A pausa apenas avança o jogo: não escreve RNG, HP ou resultado. Mudanças no fluxo podem exigir nova gravação; falhas de captura não devem ser convertidas em PASS. Não mede taxa de captura nem valida inventário cheio ou todos os ramos de falha. Veja `docs/capture-validation.json`, `docs/natural-ararafogo-two-member-campaign-validation.json` e `docs/natural-tatupedra-two-member-campaign-validation.json`.
+Esse é um caso com entradas e pausas fixas, dependente do build e do ritmo atual do RNG. O padrão usa Capivágua e encontra Tatupedra nível 3; `--partner ararafogo` seleciona Ararafogo e encontra Tatupedra nível 2. `--partner tatupedra --capture-delay-frames 60` usa Tackle para não nocautear o alvo com Mud Shot, espera normalmente 60 frames e captura Ararafogo nível 4. A pausa apenas avança o jogo: não escreve RNG, HP ou resultado. Mudanças no fluxo podem exigir nova gravação; falhas de captura não devem ser convertidas em PASS. Não mede taxa de captura nem valida inventário cheio ou todos os ramos de falha. Veja `docs/capture-validation.json`, `docs/tatupedra-capture-validation.json`, `docs/natural-ararafogo-two-member-campaign-validation.json` e `docs/natural-tatupedra-two-member-campaign-validation.json`.
 
 Para continuar a captura natural pela campanha, passe essa saída a `check_captured_first_mission.py`:
 
@@ -136,6 +136,18 @@ Para rodar somente Capivágua, acrescente `--partners capivagua` e use uma pasta
 Depois de gerar os três saves com `check_mission.py`, execute `check_second_habitat.py` uma vez por parceiro, passando `--first-mission-results`, `--partner` e uma pasta de saída vazia. Encadeie então `check_third_habitat.py`, `check_fourth_habitat.py`, `check_fifth_habitat.py` e `check_campaign_ending.py`, sempre usando o resultado da etapa anterior, o mesmo parceiro e outra saída vazia.
 
 Os testes percorrem Campo Cerrado, Caatinga, Mata Atlântica, Pantanal e Terras Raras, conferem os cinco itens especiais, exigem HP máximo depois de cada recompensa e enfrentam Lobo-guará, Asa-branca, Mico-leão, Tuiuiú e Onça-pintada. Os testes dos habitats e do desfecho capturam a primeira seleção de golpe contra cada adversário próprio. `check_campaign_ending.py` percorre a faixa de solo seco ao lado da lagoa, interage com os cinco marcos originais, captura a resolução antes da transformação e a mensagem final depois da revelação do santuário. Após save/Continue, ele cancela uma visita, aceita o retorno opcional à vila em outra, compara pedras, flags e identidade, percorre novamente os cinco habitats e visita o santuário pela terceira vez; cada etapa deve liberar os controles. Todos exigem fixtures do mesmo hash da ROM, preservam a origem e não habilitam escritas nem usam savestates. Estes testes de vitória não cobrem mochila cheia, estratégias otimizadas, balanceamento final, créditos ou arte final; as regressões de derrota cobertas estão descritas separadamente abaixo.
+
+Para executar e resumir a matriz inteira dos três parceiros em uma única pasta nova:
+
+```bash
+python3 tests/emulator/check_campaign_balance.py \
+  --runner "$(pwd)/tests/emulator/runner" \
+  --rom "$(pwd)/pokefirered/pokefirered_rev1.gba" \
+  --symbols "$(pwd)/tests/emulator/current-symbols.txt" \
+  --output "$(pwd)/tests/emulator/results/campaign-balance-nova-execucao"
+```
+
+O agregador executa 18 vitórias naturais, exige `PASS` e o mesmo hash da ROM em todas as etapas e compara os ciclos de entrada dos três parceiros em cada confronto. Por padrão, uma diferença maior que 20 ciclos falha como regressão. Essa margem é um alarme reproduzível para desníveis evidentes na estratégia exercitada, não uma certificação de balanceamento final, dificuldade percebida ou estratégia ótima.
 
 No Cerrado e na Caatinga, os verificadores também leem as placas contextuais antes e depois das respectivas pedras, exigem o bloqueio correto dos controles durante a mensagem, capturam os dois estados e retornam ao mesmo eixo da campanha antes de continuar.
 

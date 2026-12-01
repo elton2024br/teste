@@ -3,7 +3,7 @@
 
 static const u16 sBulbasaurLevelUpLearnset[] = {
     LEVEL_UP_MOVE(1, MOVE_TACKLE),
-    LEVEL_UP_MOVE(1, MOVE_MUD_SLAP),
+    LEVEL_UP_MOVE(1, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(8, MOVE_DEFENSE_CURL),
     LEVEL_UP_END
 };

@@ -116,7 +116,9 @@ def check(args):
     actions = {int(p[0], 16) for p in lines if p[2] == 'HandleInputChooseAction'}
     assert actions
     down, starter, starter_species, starter_name = PARTNERS[args.partner]
-    target_hp = 8 if args.partner == 'tatupedra' else 6
+    # Tatupedra uses one Tackle and throws before the level-4 Ararafogo can
+    # wear it down. The other recorded branches keep their lower threshold.
+    target_hp = 14 if args.partner == 'tatupedra' else 6
     save = args.output / 'captured.sav'
     emu = Emulator(args, 'capture', save, test_writes=args.full_party_fixture)
     try:
@@ -155,11 +157,8 @@ def check(args):
                 assert hp > 0, 'wild creature fainted'
                 if hp <= target_hp:
                     break
-            if (args.partner == 'tatupedra'
-                    and handler == symbols['HandleInputChooseMove']
-                    and emu.read(symbols['gMoveSelectionCursor']) == 0):
-                # Mud-Slap deals lighter damage and lowers the wild foe's accuracy.
-                emu.send('run 16 12\nrun 0 20')
+            # Keep the cursor on Tackle. Tatupedra's elemental Mud Shot is now
+            # intended for trainer battles and would knock out this recorded foe.
             emu.send(press_a(1, 90))  # Selected attack and ordinary dialogue.
         else:
             raise AssertionError('could not weaken wild creature')

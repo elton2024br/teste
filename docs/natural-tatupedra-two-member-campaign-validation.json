@@ -1,7 +1,7 @@
 {
-  "rom_sha1": "1e73fe878d2c90cbcf5fe52f1cf1227301c3434b",
+  "rom_sha1": "ec006d38d2b7b347de84ae70c9b7fba9ce0ab32a",
   "result": "PASS",
-  "routine": 18,
+  "routine": 39,
   "team": [
     {"slot": 0, "nickname": "TATUPEDRA", "species": 1},
     {"slot": 1, "nickname": "ARARAFOGO", "species": 4, "captured_level": 4}
@@ -9,27 +9,28 @@
   "capture": {
     "natural_encounter": true,
     "memory_writes": false,
-    "weakening_move": "Mud-Slap",
-    "wild_hp_before_throw": 8,
-    "normal_delay_frames": 90,
-    "throws": 1,
+    "weakening_move": "Tackle",
+    "wild_hp_before_throw": 14,
+    "normal_delay_frames": 60,
+    "throws": 4,
     "capsules_before": 5,
-    "capsules_after": 4,
+    "capsules_after": 1,
     "ordinary_save_continue": true
   },
   "campaign": {
-    "first_mission_cycles": 77,
+    "first_mission_cycles": 60,
     "first_mission_mandatory_switches": 1,
-    "cerrado_cycles": 30,
-    "caatinga_cycles": 48,
-    "mata_atlantica_cycles": 75,
-    "pantanal_cycles": 49,
+    "cerrado_cycles": 59,
+    "caatinga_cycles": 43,
+    "mata_atlantica_cycles": 44,
+    "pantanal_cycles": 51,
     "tio_sam_cycles": 40,
     "five_stones_received": true,
     "restored_sanctuary_visits": 2,
     "save_continue_after_each_stage": true
   },
   "final_defeat_retry": {
+    "validated_rom_sha1": "1e73fe878d2c90cbcf5fe52f1cf1227301c3434b",
     "artificial_hp_one_for_both": true,
     "battle_outcome_loss": 2,
     "loss_input_cycles": 25,
@@ -42,5 +43,5 @@
   },
   "identity": "personality, OT ID, species and nickname preserved throughout capture, rewards, Continue, ending and final defeat retry",
   "source_saves_preserved": true,
-  "scope": "One deterministic Tatupedra plus level-4 Ararafogo capture and complete campaign. The 90-frame wait is ordinary emulation time and does not write RNG or outcomes. This does not measure catch rates, all team compositions or final balance. The final defeat uses only an artificial current-HP condition; battle outcomes and recovery are gameplay-driven."
+  "scope": "One deterministic Tatupedra plus level-4 Ararafogo capture and complete campaign. The 60-frame wait is ordinary emulation time and does not write RNG or outcomes. This does not measure catch rates, all team compositions or final balance. The final-defeat retry remains historical evidence from its separately identified ROM hash and was not rerun in this balance pass."
 }

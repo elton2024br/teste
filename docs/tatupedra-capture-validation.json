@@ -1,0 +1,64 @@
+{
+  "rom_sha1": "ec006d38d2b7b347de84ae70c9b7fba9ce0ab32a",
+  "result": "PASS",
+  "starter": "tatupedra",
+  "starter_species": 1,
+  "starter_name": "TATUPEDRA",
+  "encounter_cycles": 5,
+  "wild_species": 4,
+  "wild_level": 4,
+  "target_hp_threshold": 14,
+  "capture_delay_frames": 60,
+  "wild_hp_before_throw": 14,
+  "caught": {
+    "nickname": "ARARAFOGO",
+    "level": 4
+  },
+  "outcome": 7,
+  "throws": 4,
+  "capsules_before": 5,
+  "capsules_after": 1,
+  "before_save": {
+    "partner": 1,
+    "flags": 1,
+    "keyitem": 0,
+    "party": 2,
+    "starter": 0,
+    "map": "3/19",
+    "position": [
+      15,
+      15
+    ]
+  },
+  "continued": {
+    "partner": 1,
+    "flags": 1,
+    "keyitem": 0,
+    "party": 2,
+    "starter": 0,
+    "map": "3/19",
+    "position": [
+      15,
+      15
+    ]
+  },
+  "save_bytes": 131088,
+  "party_identities": [
+    {
+      "slot": 0,
+      "personality": 2735710700,
+      "ot_id": 1355066456,
+      "species": 1,
+      "nickname": "TATUPEDRA"
+    },
+    {
+      "slot": 1,
+      "personality": 3430857765,
+      "ot_id": 1355066456,
+      "species": 4,
+      "nickname": "ARARAFOGO"
+    }
+  ],
+  "synthetic_full_party": false,
+  "scope": "One recorded natural ARARAFOGO capture with normal inputs, capsule consumption and ordinary save/Continue. No catch-rate statistics, full party/PC, other wild species or inventory-full cases."
+}

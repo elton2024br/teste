@@ -1,0 +1,87 @@
+{
+  "scope": "Regression matrix for natural victories through all five habitats and the ending. Input-cycle spread is a coarse regression guard, not a certification of final balance or optimal strategy.",
+  "result": "PASS",
+  "rom_sha1": "ec006d38d2b7b347de84ae70c9b7fba9ce0ab32a",
+  "partners": [
+    "capivagua",
+    "ararafogo",
+    "tatupedra"
+  ],
+  "max_cycle_spread": 20,
+  "battle_input_cycles": {
+    "capivagua": {
+      "mission": 48,
+      "second": 31,
+      "third": 34,
+      "fourth": 53,
+      "fifth": 52,
+      "ending": 51
+    },
+    "ararafogo": {
+      "mission": 66,
+      "second": 31,
+      "third": 40,
+      "fourth": 45,
+      "fifth": 52,
+      "ending": 41
+    },
+    "tatupedra": {
+      "mission": 56,
+      "second": 32,
+      "third": 34,
+      "fourth": 53,
+      "fifth": 49,
+      "ending": 47
+    }
+  },
+  "stages": {
+    "mission": {
+      "cycles": {
+        "capivagua": 48,
+        "ararafogo": 66,
+        "tatupedra": 56
+      },
+      "spread": 18
+    },
+    "second": {
+      "cycles": {
+        "capivagua": 31,
+        "ararafogo": 31,
+        "tatupedra": 32
+      },
+      "spread": 1
+    },
+    "third": {
+      "cycles": {
+        "capivagua": 34,
+        "ararafogo": 40,
+        "tatupedra": 34
+      },
+      "spread": 6
+    },
+    "fourth": {
+      "cycles": {
+        "capivagua": 53,
+        "ararafogo": 45,
+        "tatupedra": 53
+      },
+      "spread": 8
+    },
+    "fifth": {
+      "cycles": {
+        "capivagua": 52,
+        "ararafogo": 52,
+        "tatupedra": 49
+      },
+      "spread": 3
+    },
+    "ending": {
+      "cycles": {
+        "capivagua": 51,
+        "ararafogo": 41,
+        "tatupedra": 47
+      },
+      "spread": 10
+    }
+  }
+}
