@@ -1,6 +1,6 @@
 {
-  "rom_sha1": "694d19be402a0a9ed2be28dc1fc87eee91f109a2",
-  "route4_map_sha256": "8ad117e1626ba5882c1fff37429ed674ee0b314f6c23370502371cc38c3f99d4",
+  "rom_sha1": "b5f652d5426d758d9005f522cbf94cadddd4c55d",
+  "route4_map_sha256": "0d079bd40a8e8080226de22bfca780b3b5518564467dced5a4209bebf81d5e5e",
   "result": "PASS",
   "builder": "tools/build_pantanal_checkpoint.py",
   "changed_cells": {
@@ -38,11 +38,17 @@
       "metatiles": ["0x12B", "0x12C"],
       "count": 12,
       "area": "x=11..14, y=11..13"
+    },
+    "central_southern_water": {
+      "metatile": "0x12B",
+      "count": 24,
+      "area": "x=3..10, y=11..13"
     }
   },
   "preserved": {
     "player_entry": [5, 9],
     "agent": [5, 8],
+    "resident": [9, 8],
     "east_exit_trigger": [6, 9],
     "collision_and_elevation_bits": true
   },
@@ -55,7 +61,10 @@
     "pantanal_defeat_retries_current_hash": 1,
     "visual_preview_reviewed": true
   },
-  "rejected_candidate": "Metatile 0x00D looked like vegetation but has MB_TALL_GRASS behavior. A Capivagua Pantanal defeat/retry run encountered an unintended battle and returned home; this candidate was rejected and is not the reported PASS build.",
+  "rejected_candidates": [
+    "Metatile 0x00D looked like vegetation but has MB_TALL_GRASS behavior. A Capivagua Pantanal defeat/retry run encountered an unintended battle and returned home; this candidate was rejected and is not the reported PASS build.",
+    "The first central-southern extension covered only x=3..10, y=11..12 (16 cells). It passed the campaign but left a beige strip and isolated boulder visible at the bottom, so the final build extends the water through y=13."
+  ],
   "preview": "docs/screenshots/pantanal-northern-lagoon/preview.png",
-  "scope": "The immediate campaign checkpoint is a readable green island surrounded by western, northern and southern water plus an eastern flowered wetland. The rest of Route 4, distant cliffs, NPCs, music and broader layout remain inherited and provisional."
+  "scope": "The immediate campaign checkpoint is a readable green island surrounded by continuous western, northern and southern water plus an eastern flowered wetland. The rest of Route 4, distant cliffs, NPCs, music and broader layout remain inherited and provisional."
 }

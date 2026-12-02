@@ -38,6 +38,11 @@ SOUTHERN_LAGOON = {
     for y in range(11, 14)
     for x in range(11, 15)
 }
+CENTRAL_SOUTHERN_WATER = {
+    (x, y): WATER_METATILE
+    for y in range(11, 14)
+    for x in range(3, 11)
+}
 CAMPAIGN_CELLS = {(5, 8), (5, 9), (6, 9)}
 EXPECTED_OLD = {
     FLOWER_METATILE, 0x00D, GRASS_METATILE, 0x0B7, 0x0D1, 0x0D9,
@@ -46,7 +51,7 @@ EXPECTED_OLD = {
     0x050, 0x051, 0x052, 0x053,
     0x058, 0x059, 0x05A, 0x05B,
     0x060, 0x061, 0x062,
-    0x009, 0x071, 0x075, 0x07C, 0x08A, 0x08F, 0x0B2, 0x0B9,
+    0x009, 0x071, 0x075, 0x07C, 0x081, 0x082, 0x08A, 0x08F, 0x0B2, 0x0B9,
     0x0D0, 0x0D2, 0x0FE, 0x0FF, 0x1F4,
     0x186, 0x187, 0x18F, 0x197, 0x19F,
 }
@@ -60,6 +65,7 @@ def main():
     assert CAMPAIGN_CELLS.isdisjoint(NORTHERN_LAGOON)
     assert CAMPAIGN_CELLS.isdisjoint(EASTERN_WETLAND_CELLS)
     assert CAMPAIGN_CELLS.isdisjoint(SOUTHERN_LAGOON)
+    assert CAMPAIGN_CELLS.isdisjoint(CENTRAL_SOUTHERN_WATER)
     assert EASTERN_FLOWER_CELLS <= EASTERN_WETLAND_CELLS
     for x, y in sorted(ISLAND_CELLS | WATER_CELLS):
         index = y * WIDTH + x
@@ -94,10 +100,16 @@ def main():
         old_metatile = blocks[index] & 0x3FF
         assert old_metatile in EXPECTED_OLD, (x, y, hex(blocks[index]))
         blocks[index] = (blocks[index] & 0xFC00) | new_metatile
+    for (x, y), new_metatile in sorted(CENTRAL_SOUTHERN_WATER.items()):
+        index = y * WIDTH + x
+        old_metatile = blocks[index] & 0x3FF
+        assert old_metatile in EXPECTED_OLD, (x, y, hex(blocks[index]))
+        blocks[index] = (blocks[index] & 0xFC00) | new_metatile
     MAP.write_bytes(struct.pack(f"<{WIDTH * HEIGHT}H", *blocks))
     print(
         "Installed the Pantanal checkpoint, western flood, northern waters "
-        "18-cell eastern wetland and 12-cell southern lagoon; attributes preserved."
+        "18-cell eastern wetland, 12-cell southern lagoon and 24-cell central "
+        "southern water; attributes preserved."
     )
 
 
