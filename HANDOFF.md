@@ -31,7 +31,7 @@ No SHA-1 `694d19be402a0a9ed2be28dc1fc87eee91f109a2`, Capivágua, Ararafogo e Tat
 
 Build explícito `firered_rev1`, `py_compile`, JSON, idempotência do mapa, inspeção visual e `git diff --check` passaram. Limites: as lagoas reutilizam água nativa e têm margens retas; a formação rochosa central inferior e partes distantes da Route 4 continuam herdadas. Próximo passo funcional: revisar o penhasco superior da Mata Atlântica ou reduzir outra área herdada fora do eixo, preservando a campanha já validada.
 
-Janela observada desta execução: 2026-12-02 09:56–10:13 UTC.
+Janela observada desta execução: 2026-12-02 09:56–10:14 UTC.
 
 ## Margem segura no Pantanal — rotina 42
 
