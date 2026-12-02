@@ -1,0 +1,43 @@
+{
+  "result": "PASS",
+  "rom_sha1": "db332de32f9dffff4c15ff5ad56c0e8d22efb6b3",
+  "teams": {
+    "capivagua": ["CAPIVÁGUA", "TATUPEDRA"],
+    "ararafogo": ["ARARAFOGO", "TATUPEDRA"],
+    "tatupedra": ["TATUPEDRA", "ARARAFOGO"]
+  },
+  "natural_captures": {
+    "capivagua": {"captured_level": 3, "throws": 1, "delay_frames": 30},
+    "ararafogo": {"captured_level": 2, "throws": 1, "delay_frames": 0},
+    "tatupedra": {"captured_level": 4, "throws": 4, "delay_frames": 60}
+  },
+  "first_mission_mandatory_switches": {"capivagua": 1, "ararafogo": 1, "tatupedra": 1},
+  "max_cycle_spread": 60,
+  "observed_max_cycle_spread": 41,
+  "min_remaining_party_health_percent": 20,
+  "battle_input_cycles": {
+    "capivagua": {"mission": 69, "second": 31, "third": 44, "fourth": 44, "fifth": 51, "ending": 50},
+    "ararafogo": {"mission": 98, "second": 38, "third": 43, "fourth": 58, "fifth": 57, "ending": 41},
+    "tatupedra": {"mission": 57, "second": 59, "third": 43, "fourth": 44, "fifth": 52, "ending": 40}
+  },
+  "battle_move_selections": {
+    "capivagua": {"mission": 5, "second": 3, "third": 4, "fourth": 4, "fifth": 4, "ending": 6},
+    "ararafogo": {"mission": 9, "second": 4, "third": 4, "fourth": 7, "fifth": 5, "ending": 4},
+    "tatupedra": {"mission": 5, "second": 7, "third": 4, "fourth": 4, "fifth": 4, "ending": 4}
+  },
+  "minimum_observed_active_health": {"partner": "ararafogo", "stage": "fifth", "hp": 1, "max_hp": 21, "percent": 4},
+  "remaining_party_health_percent": {
+    "capivagua": {"mission": 89, "second": 84, "third": 84, "fourth": 100, "fifth": 78, "ending": 77},
+    "ararafogo": {"mission": 69, "second": 91, "third": 72, "fourth": 71, "fifth": 47, "ending": 67},
+    "tatupedra": {"mission": 80, "second": 92, "third": 77, "fourth": 85, "fifth": 78, "ending": 86}
+  },
+  "minimum_observed_party_health": {"partner": "ararafogo", "stage": "fifth", "hp": 18, "max_hp": 38, "percent": 47},
+  "assertions": {
+    "campaign_battles_won": 18,
+    "five_stones_each": true,
+    "normal_save_continue_each_stage": true,
+    "party_identity_preserved": true,
+    "sanctuary_ending_reached": true
+  },
+  "scope": "Three deterministic natural captures and full two-member campaigns. Active HP and combined party HP are measured at the last move selection. The 60-cycle and 20%-party-HP limits are regression alarms for these recorded strategies, not catch-rate statistics, optimal switching or final balance certification."
+}

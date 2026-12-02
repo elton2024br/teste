@@ -11,7 +11,8 @@ from check_defeat_recovery import dismiss, reach_control, snapshot
 from check_intro import Emulator
 from check_starters import press_a
 from check_stone_revisit import walk_to
-from party_recovery import assert_party_fully_recovered, party_identities
+from party_recovery import (active_battle_health, assert_party_fully_recovered,
+                            party_battle_health, party_identities)
 
 
 PARTNERS = {
@@ -21,7 +22,7 @@ PARTNERS = {
 }
 
 
-def fight_with_captured_partner(emu, symbols, switch_handlers):
+def fight_with_captured_partner(emu, symbols, switch_handlers, battle_stats=None):
     switches = 0
     for cycle in range(360):
         handler = emu.read(symbols["gBattlerControllerFuncs"], 32) & ~1
@@ -36,6 +37,14 @@ def fight_with_captured_partner(emu, symbols, switch_handlers):
         if handler == symbols["HandleInputChooseMove"]:
             cursor = emu.read(symbols["gMoveSelectionCursor"])
             assert cursor in (0, 1), cursor
+            if battle_stats is not None:
+                battle_stats["move_selections"] += 1
+                battle_stats["last_move_selection_health"] = active_battle_health(
+                    emu, symbols
+                )
+                battle_stats["last_move_selection_party_health"] = (
+                    party_battle_health(emu, symbols)
+                )
             if cursor == 0:
                 emu.send("run 16 12\nrun 0 20")
         emu.send(press_a(1, 90))
@@ -105,7 +114,10 @@ def check(args):
         assert snapshot(emu, symbols) == initial, "control unlocked before victory"
         dismiss(emu)
         emu.send("run 32 16\nrun 0 30\nrun 32 4\nrun 0 30\n" + press_a(4, 300))
-        cycles, switches = fight_with_captured_partner(emu, symbols, switch_handlers)
+        battle_stats = {"move_selections": 0}
+        cycles, switches = fight_with_captured_partner(
+            emu, symbols, switch_handlers, battle_stats
+        )
         victory = snapshot(emu, symbols)
         assert victory["flags"] == 3 and victory["party"] == 2, victory
         assert party_identities(emu, symbols) == expected_identities
@@ -159,6 +171,10 @@ def check(args):
         partner=partner,
         result="PASS",
         battle_input_cycles=cycles,
+        battle_move_selections=battle_stats["move_selections"],
+        last_move_selection_health=battle_stats["last_move_selection_health"],
+        last_move_selection_party_health=
+        battle_stats["last_move_selection_party_health"],
         battle_switches=switches,
         initial=initial,
         victory=victory,

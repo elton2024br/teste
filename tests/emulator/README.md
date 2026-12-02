@@ -149,6 +149,18 @@ python3 tests/emulator/check_campaign_balance.py \
 
 O agregador executa 18 vitórias naturais, exige `PASS` e o mesmo hash da ROM em todas as etapas e compara os ciclos de entrada dos três parceiros em cada confronto. Também registra quantas vezes um golpe foi selecionado e o HP do parceiro ativo na última seleção antes da vitória, evitando que a cura automática da recompensa esconda o dano. Por padrão, uma diferença maior que 20 ciclos ou HP restante abaixo de 25% falha como regressão. Essas margens são alarmes reproduzíveis para desníveis evidentes na estratégia exercitada, não uma certificação de balanceamento final, dificuldade percebida ou estratégia ótima.
 
+Para executar a matriz equivalente das três equipes naturais de dois membros:
+
+```bash
+python3 tests/emulator/check_natural_team_balance.py \
+  --runner "$(pwd)/tests/emulator/runner" \
+  --rom "$(pwd)/pokefirered/pokefirered_rev1.gba" \
+  --symbols "$(pwd)/tests/emulator/current-symbols.txt" \
+  --output "$(pwd)/tests/emulator/results/natural-team-balance-nova-execucao"
+```
+
+O agregador realiza as três capturas, exige uma troca na primeira missão e encadeia todos os habitats e o encerramento. Ele registra o HP do ativo e dos dois membros na última escolha de golpe; o alarme padrão de 20% usa a soma da vida da equipe, pois um ativo enfraquecido ainda pode ter uma reserva saudável. A diferença máxima padrão é 60 ciclos, refletindo captura, níveis e troca obrigatória das composições registradas. `--resume` reutiliza somente sub-resultados completos do mesmo hash quando uma interrupção ocorre antes do relatório final. Relatório aprovado: `docs/natural-team-balance-validation.json`.
+
 No Cerrado e na Caatinga, os verificadores também leem as placas contextuais antes e depois das respectivas pedras, exigem o bloqueio correto dos controles durante a mensagem, capturam os dois estados e retornam ao mesmo eixo da campanha antes de continuar.
 
 Na Mata Atlântica e no Pantanal, os verificadores atravessam e fecham a mensagem do gatilho leste ainda bloqueado, visitam o morador contextual de cada habitat, capturam sua fala e retornam pelo mesmo bloqueio ao eixo da missão antes da batalha.
@@ -230,9 +242,9 @@ python3 tests/emulator/check_defeat_recovery.py \
   --output "$(pwd)/tests/emulator/results/defeat-recovery-nova-execucao"
 ```
 
-Use uma pasta vazia. O teste começa um jogo novo com Ararafogo, confere o bloqueio do rio e do controle, tenta usar normalmente as cinco cápsulas contra o treinador e usa o primeiro ataque se ainda for necessário até perder. Então verifica retorno à casa, HP restaurado e flags sem liberação indevida. Salva pelo menu SALVAR, fecha o emulador e carrega Continue em outro processo, comparando posição, parceiro, equipe, flags, item da pedra e HP. Depois caminha novamente até o controle e confirma que continua bloqueado e que o jogador consegue se mover ao fechar o diálogo. Só usa entradas de controle e leituras de memória; não injeta derrota, HP ou flags. Asserções de posição e HP usam os layouts das estruturas do código FireRed fixado; os endereços vêm do ELF atual. O cenário de derrota depende da sequência e do balanceamento atuais: uma vitória inesperada é falha do teste, não é registrada como recuperação aprovada.
+Use uma pasta vazia. O teste começa um jogo novo com Ararafogo, confere o bloqueio do rio e do controle e, por padrão, prepara somente o HP atual em 1 antes de enfrentar o agente. A derrota, o retorno à casa e a cura acontecem normalmente; o teste exige flags sem liberação indevida, salva pelo menu SALVAR e carrega Continue em outro processo, comparando posição, parceiro, equipe, flags, pedra e HP. Depois caminha novamente até o controle e confirma que continua bloqueado. A escrita opt-in não altera flags, itens, identidade, adversário ou resultado e não comprova dano acumulado naturalmente. Asserções de posição e HP usam os layouts das estruturas do código FireRed fixado; os endereços vêm do ELF atual.
 
-Para os ramos restantes, acrescente `--partner capivagua` ou `--partner tatupedra`, sempre com uma pasta de saída nova. A estratégia padrão `trainer-balls` tenta usar as cinco cápsulas contra o treinador e depois usa o primeiro ataque se necessário, até a derrota. Não força HP ou resultado; uma vitória inesperada falha o teste. `--strategy first-attack` continua disponível para investigação, mas não representa a regressão aprovada atual. Relatórios: `docs/defeat-capivagua-validation.json`, `docs/defeat-tatupedra-validation.json` e `docs/defeat-recovery-validation.json` para Ararafogo.
+Para os ramos restantes, acrescente `--partner capivagua` ou `--partner tatupedra`, sempre com uma pasta de saída nova. `--natural-loss --strategy trainer-balls` desativa a preparação e conserva o roteiro exploratório que tenta cinco cápsulas antes de atacar; ele pode terminar em vitória quando o balanceamento muda e não representa a regressão aprovada atual. O relatório consolidado da fixture está em `docs/first-mission-defeat-fixture-validation.json`; os relatórios naturais anteriores permanecem como evidência histórica de seus hashes identificados.
 
 O arquivo nativo de save e as capturas permanecem na pasta de resultados ignorada pelo Git. Cada execução cobre somente o parceiro/estratégia selecionados; não certifica vitória, captura, inventário cheio ou save após obter a pedra.
 

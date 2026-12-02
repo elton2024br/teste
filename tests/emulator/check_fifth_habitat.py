@@ -12,7 +12,7 @@ from check_defeat_recovery import dismiss, snapshot
 from check_second_habitat import key_items, party_health
 from party_recovery import (apply_two_member_recovery_fixture,
                             assert_party_fully_recovered, active_battle_health,
-                            party_identities)
+                            party_battle_health, party_identities)
 
 
 def visit_pantanal_resident(emu, symbols, shot):
@@ -60,6 +60,9 @@ def fight_pantanal_agent(emu, symbols, battle_shot=None, switch_handlers=None,
                 )
                 battle_stats["last_move_selection_health"] = active_battle_health(
                     emu, symbols
+                )
+                battle_stats["last_move_selection_party_health"] = (
+                    party_battle_health(emu, symbols)
                 )
             if battle_shot is not None and not captured:
                 emu.send(f"shot {battle_shot}")
@@ -184,6 +187,8 @@ def check(args):
         battle_input_cycles=cycles,
         battle_move_selections=battle_stats["move_selections"],
         last_move_selection_health=battle_stats["last_move_selection_health"],
+        last_move_selection_party_health=
+        battle_stats["last_move_selection_party_health"],
         rewarded=rewarded,
         rewarded_flag_bytes=list(rewarded_flags),
         continued=continued,

@@ -90,6 +90,20 @@ def active_battle_health(emu, symbols):
     return [hp, max_hp]
 
 
+def party_battle_health(emu, symbols):
+    """Return current/max HP for every player party member during battle."""
+    count = emu.read(symbols["gPlayerPartyCount"])
+    base = symbols["gPlayerParty"]
+    result = []
+    for slot in range(count):
+        pokemon = base + slot * 100
+        hp = emu.read(pokemon + 0x56) | (emu.read(pokemon + 0x57) << 8)
+        max_hp = emu.read(pokemon + 0x58) | (emu.read(pokemon + 0x59) << 8)
+        assert 0 <= hp <= max_hp and max_hp > 0, (slot, hp, max_hp)
+        result.append([hp, max_hp])
+    return result
+
+
 def _max_pp(emu, symbols, move, bonus):
     # agbcc pads this nine-byte C struct to a twelve-byte array stride.
     base = emu.read(symbols["gBattleMoves"] + move * 12 + 4)

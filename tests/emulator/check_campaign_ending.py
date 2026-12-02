@@ -10,7 +10,8 @@ from check_intro import Emulator
 from check_starters import press_a
 from check_defeat_recovery import snapshot
 from check_second_habitat import key_items, party_health
-from party_recovery import active_battle_health, party_identities
+from party_recovery import (active_battle_health, party_battle_health,
+                            party_identities)
 
 
 def campaign_flag_bytes(emu, symbols):
@@ -30,6 +31,9 @@ def fight_tio_sam(emu, symbols, battle_shot=None, battle_stats=None):
                 )
                 battle_stats["last_move_selection_health"] = active_battle_health(
                     emu, symbols
+                )
+                battle_stats["last_move_selection_party_health"] = (
+                    party_battle_health(emu, symbols)
                 )
             if battle_shot is not None and not captured:
                 emu.send(f"shot {battle_shot}")
@@ -280,6 +284,8 @@ def check(args):
         battle_input_cycles=cycles,
         battle_move_selections=battle_stats["move_selections"],
         last_move_selection_health=battle_stats["last_move_selection_health"],
+        last_move_selection_party_health=
+        battle_stats["last_move_selection_party_health"],
         ended=ended,
         ended_flag_bytes=list(ended_flags),
         continued=continued,

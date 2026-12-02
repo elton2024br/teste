@@ -63,6 +63,19 @@ def reach_control(emu, symbols):
     return state
 
 
+def set_hp_fixture(emu, symbols):
+    """Set only the single partner's current HP to one before the battle."""
+    assert emu.read(symbols['gPlayerPartyCount']) == 1
+    address = symbols['gPlayerParty'] + 0x54
+    word = emu.read(address, 32)
+    hp = word >> 16
+    max_hp = emu.read(address + 4, 32) & 0xFFFF
+    assert hp == max_hp and max_hp > 1, (hp, max_hp)
+    emu.send(f'write32 {address:08x} {(word & 0xFFFF) | (1 << 16):08x}')
+    assert emu.read(address, 32) >> 16 == 1
+    return max_hp
+
+
 def check(args):
     args.output.mkdir(parents=True, exist_ok=True)
     # A reused output directory can conceal logs from an earlier run.
@@ -72,13 +85,14 @@ def check(args):
     actions = {int(p[0], 16) for p in lines if p[2] == 'HandleInputChooseAction'}
     down, starter = PARTNERS[args.partner]
     save = args.output / 'recovered.sav'
-    emu = Emulator(args, 'defeat-recovery', save)
+    emu = Emulator(args, 'defeat-recovery', save, test_writes=args.hp_fixture)
     try:
         emu.send(bootstrap() + 'run 128 12\nrun 0 30\n' * down + press_a(12))
         dismiss(emu)
         initial = reach_control(emu, symbols)
         assert initial['partner'] == initial['party'] == initial['flags'] == 1, initial
         assert initial['starter'] == starter and initial['keyitem'] == 0, initial
+        fixture_max_hp = set_hp_fixture(emu, symbols) if args.hp_fixture else None
         emu.send(press_a(4))
         locked_before = snapshot(emu, symbols)
         assert locked_before == initial, (initial, locked_before)
@@ -162,13 +176,16 @@ def check(args):
         emu.close()
     report = dict(rom_sha1=hashlib.sha1(args.rom.read_bytes()).hexdigest(), result='PASS',
                   partner=args.partner, strategy=args.strategy, trainer_ball_attempts=throws,
+                  test_writes=args.hp_fixture, hp_fixture_max_hp=fixture_max_hp,
                   battle_outcome=2, input_cycles=turns + 1,
                   locked_before=locked_before, recovered=recovered, hp=hp, max_hp=max_hp,
                   continued=continued, continued_hp=continued_hp, continued_max_hp=continued_max_hp,
                   save_bytes=save.stat().st_size, locked_after=locked_after,
-                  scope='Fresh game, agent loss, house respawn/healing, flags unchanged and '
+                  scope=('Fresh game, agent loss, house respawn/healing, flags unchanged and '
                         'normal save/Continue in a new process; control still locked after walking back. '
-                        'No full victory mission or post-stone save; one selected partner.')
+                        'No full victory mission or post-stone save; one selected partner.'
+                        + (' Current HP was set to 1 before battle; no flags, items, identity, '
+                           'opponent or result were written.' if args.hp_fixture else '')))
     (args.output / 'results.json').write_text(json.dumps(report, indent=2) + '\n')
     print(args.partner + ' defeat/recovery/save/Continue: PASS', flush=True)
 
@@ -179,5 +196,9 @@ if __name__ == '__main__':
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--partner', choices=PARTNERS, default='ararafogo')
     parser.add_argument('--strategy', choices=['first-attack', 'trainer-balls'],
-                        default='trainer-balls')
+                        default='first-attack')
+    parser.add_argument('--hp-fixture', dest='hp_fixture', action='store_true')
+    parser.add_argument('--natural-loss', dest='hp_fixture', action='store_false',
+                        help='disable HP=1 setup for exploratory natural-loss runs')
+    parser.set_defaults(hp_fixture=True)
     check(parser.parse_args())

@@ -281,7 +281,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_BugCatcherRick[] = {
         .iv = 0,
         .lvl = 4,
         .species = SPECIES_BULBASAUR,
-        .moves = {MOVE_TACKLE, MOVE_NONE, MOVE_NONE, MOVE_NONE},
+        .moves = {MOVE_TACKLE, MOVE_DEFENSE_CURL, MOVE_NONE, MOVE_NONE},
     },
 };
 
