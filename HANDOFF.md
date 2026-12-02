@@ -31,7 +31,7 @@ A matriz solo também repetiu os 18 confrontos e o encerramento. No Pantanal, os
 
 Build explícito `firered_rev1`, `py_compile`, JSON e `git diff --check` passaram. Relatórios atualizados: `docs/natural-team-balance-validation.json` e `docs/campaign-balance-validation.json`. Próximo passo funcional: executar uma rodada curta de jogo manual para avaliar a sensação do Pantanal e, se aprovada, priorizar acabamento visual dos trechos herdados mais próximos do percurso, sem ampliar a campanha mínima.
 
-Janela observada desta execução: 2026-12-02 04:59–05:36 UTC.
+Janela observada desta execução: 2026-12-02 04:59–05:33 UTC.
 
 ## Matriz das equipes naturais e margem de reserva — rotina 41
 
