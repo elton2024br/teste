@@ -16,7 +16,8 @@ from check_campaign_final_defeat import (
     save_from_house,
     set_hp_fixture,
 )
-from party_recovery import assert_party_fully_recovered, party_identities
+from party_recovery import (active_battle_health, assert_party_fully_recovered,
+                            party_battle_health, party_identities)
 
 
 def lose_two_member_with_trainer_balls(emu, symbols, actions, switch_handlers,
@@ -36,7 +37,22 @@ def lose_two_member_with_trainer_balls(emu, symbols, actions, switch_handlers,
             switches += 1
         elif handler in actions:
             cursor = emu.read(symbols["gActionSelectionCursor"])
-            assert cursor in (0, 1), cursor
+            assert cursor in (0, 1, 3), cursor
+            if throws >= 12:
+                # A captured Tatupedra can have only one capsule left. In that
+                # inventory layout, repeatedly reopening the bag does not
+                # reliably consume a battle turn. Fall back to Tatupedra's
+                # defensive third move, then Ararafogo's rain-weakened second
+                # move after the mandatory switch, so the opponent still
+                # produces the normal loss without writing an outcome.
+                if cursor == 1:
+                    emu.send("run 32 12\nrun 0 30")
+                elif cursor == 3:
+                    emu.send("run 64 12\nrun 0 30\nrun 32 12\nrun 0 30")
+                emu.send(press_a(1, 90))
+                emu.send(("run 128 12\n" if switches == 0 else "run 16 12\n")
+                         + "run 0 30\n" + press_a(1, 180))
+                continue
             if cursor == 0:
                 emu.send("run 16 12\nrun 0 30")
             emu.send(press_a(1, 180))
@@ -46,7 +62,12 @@ def lose_two_member_with_trainer_balls(emu, symbols, actions, switch_handlers,
             throws += 1
         else:
             emu.send("run 2 12\nrun 0 120")
-    raise AssertionError("two-member HP fixture did not reach a normal Pantanal defeat")
+    raise AssertionError(
+        "two-member HP fixture did not reach a normal Pantanal defeat: "
+        f"active={active_battle_health(emu, symbols)}, "
+        f"party={party_battle_health(emu, symbols)}, throws={throws}, "
+        f"switches={switches}"
+    )
 
 
 def return_to_pantanal(emu, symbols):

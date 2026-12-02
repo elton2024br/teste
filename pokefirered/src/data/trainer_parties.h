@@ -10457,7 +10457,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_BugCatcherColton2[] = {
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_BugCatcherColton3[] = {
-    {.iv = 0, .lvl = 5, .species = SPECIES_LEDYBA},
+    {.iv = 0, .lvl = 4, .species = SPECIES_LEDYBA},
 };
 
 static const struct TrainerMonNoItemCustomMoves sParty_BugCatcherColton4[] = {

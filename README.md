@@ -36,7 +36,7 @@ Os caminhos `project/docs`, `project/tools` ou `project/assets` nos documentos d
 
 ## Estado real
 
-Atualização da rotina 41: no SHA-1 `db332de32f9dffff4c15ff5ad56c0e8d22efb6b3`, a matriz solo passou com maior diferença de 14 ciclos e mínimo de 34% de vida. As três equipes naturais de dois membros também concluíram os 18 confrontos; o menor total de equipe foi 47%, embora o Ararafogo ativo tenha chegado a 1 HP no Pantanal. Veja `docs/campaign-balance-validation.json` e `docs/natural-team-balance-validation.json`; esses dados substituem os números históricos abaixo quando houver divergência.
+Atualização da rotina 42: no SHA-1 `ae8f2785a49a363fe22251b8d6294f6389ccee04`, a matriz solo passou com maior diferença de 10 ciclos e mínimo de 37% de vida. As três equipes naturais de dois membros também concluíram os 18 confrontos; depois de reduzir o Tuiuiú do Pantanal ao nível 4, Ararafogo terminou essa luta com 52% e a equipe com 73%. O menor ativo e o menor total da matriz natural ficaram em 42% e 68%, ambos contra Tio Sam. Veja `docs/campaign-balance-validation.json` e `docs/natural-team-balance-validation.json`; esses dados substituem os números históricos abaixo quando houver divergência.
 
 A intro tem capa amazônica própria, Bia e Tio Sam com novos retratos, apresentação de Capivágua e história das cinco pedras. Escolha de aparência/nome e save/Continue foram testados no mGBA. Veja os [prints da intro](docs/screenshots/intro/preview.png) e o [relatório de validação](docs/intro-validation.json). Parte da interface, personagens e música ainda usa a base original.
 

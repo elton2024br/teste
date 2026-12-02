@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "rom_sha1": "db332de32f9dffff4c15ff5ad56c0e8d22efb6b3",
+  "rom_sha1": "ae8f2785a49a363fe22251b8d6294f6389ccee04",
   "teams": {
     "capivagua": ["CAPIVÁGUA", "TATUPEDRA"],
     "ararafogo": ["ARARAFOGO", "TATUPEDRA"],
@@ -16,22 +16,22 @@
   "observed_max_cycle_spread": 41,
   "min_remaining_party_health_percent": 20,
   "battle_input_cycles": {
-    "capivagua": {"mission": 69, "second": 31, "third": 44, "fourth": 44, "fifth": 51, "ending": 50},
-    "ararafogo": {"mission": 98, "second": 38, "third": 43, "fourth": 58, "fifth": 57, "ending": 41},
-    "tatupedra": {"mission": 57, "second": 59, "third": 43, "fourth": 44, "fifth": 52, "ending": 40}
+    "capivagua": {"mission": 69, "second": 31, "third": 44, "fourth": 44, "fifth": 33, "ending": 50},
+    "ararafogo": {"mission": 98, "second": 38, "third": 43, "fourth": 58, "fifth": 45, "ending": 50},
+    "tatupedra": {"mission": 57, "second": 59, "third": 43, "fourth": 44, "fifth": 34, "ending": 49}
   },
   "battle_move_selections": {
-    "capivagua": {"mission": 5, "second": 3, "third": 4, "fourth": 4, "fifth": 4, "ending": 6},
-    "ararafogo": {"mission": 9, "second": 4, "third": 4, "fourth": 7, "fifth": 5, "ending": 4},
-    "tatupedra": {"mission": 5, "second": 7, "third": 4, "fourth": 4, "fifth": 4, "ending": 4}
+    "capivagua": {"mission": 5, "second": 3, "third": 4, "fourth": 4, "fifth": 2, "ending": 5},
+    "ararafogo": {"mission": 9, "second": 4, "third": 4, "fourth": 7, "fifth": 4, "ending": 5},
+    "tatupedra": {"mission": 5, "second": 7, "third": 4, "fourth": 4, "fifth": 2, "ending": 5}
   },
-  "minimum_observed_active_health": {"partner": "ararafogo", "stage": "fifth", "hp": 1, "max_hp": 21, "percent": 4},
+  "minimum_observed_active_health": {"partner": "ararafogo", "stage": "ending", "hp": 9, "max_hp": 21, "percent": 42},
   "remaining_party_health_percent": {
-    "capivagua": {"mission": 89, "second": 84, "third": 84, "fourth": 100, "fifth": 78, "ending": 77},
-    "ararafogo": {"mission": 69, "second": 91, "third": 72, "fourth": 71, "fifth": 47, "ending": 67},
-    "tatupedra": {"mission": 80, "second": 92, "third": 77, "fourth": 85, "fifth": 78, "ending": 86}
+    "capivagua": {"mission": 89, "second": 84, "third": 84, "fourth": 100, "fifth": 92, "ending": 73},
+    "ararafogo": {"mission": 69, "second": 91, "third": 72, "fourth": 71, "fifth": 73, "ending": 68},
+    "tatupedra": {"mission": 80, "second": 92, "third": 77, "fourth": 85, "fifth": 92, "ending": 80}
   },
-  "minimum_observed_party_health": {"partner": "ararafogo", "stage": "fifth", "hp": 18, "max_hp": 38, "percent": 47},
+  "minimum_observed_party_health": {"partner": "ararafogo", "stage": "ending", "hp": 26, "max_hp": 38, "percent": 68},
   "assertions": {
     "campaign_battles_won": 18,
     "five_stones_each": true,
