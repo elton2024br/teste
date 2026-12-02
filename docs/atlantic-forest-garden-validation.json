@@ -1,0 +1,30 @@
+{
+  "rom_sha1": "ea6dde0180950a49c99f3df5d00ed5db4cc2480f",
+  "route3_map_sha256": "77891139d0e83ca639a1252f2641281c449eaef962166067e5b03fa2287306f3",
+  "result": "PASS",
+  "builder": "tools/build_atlantic_forest_garden.py",
+  "changed_cells": {
+    "raised_northern_grove": {"count": 26, "area": "x=2..8, y=2..5"},
+    "mission_flowers": {"count": 4, "area": "east of the campaign axis"},
+    "eastern_flowered_meadow": {"count": 19, "area": "x=13..17, y=3 and x=11..17, y=4..5"},
+    "southern_stream": {"count": 30, "area": "x=2..11, y=12..14"}
+  },
+  "preserved": {
+    "player_entry": [5, 9],
+    "agent": [5, 8],
+    "resident": [9, 8],
+    "pantanal_trigger": [6, 9],
+    "collision_and_elevation_bits": true
+  },
+  "assertions": {
+    "builder_idempotent": true,
+    "fresh_full_campaigns_current_hash": 3,
+    "campaign_battles": 18,
+    "all_five_stones_and_ending": true,
+    "normal_save_continue_after_each_stage": true,
+    "mata_atlantica_defeat_retry_current_hash": 1,
+    "visual_preview_reviewed": true
+  },
+  "preview": "docs/screenshots/atlantic-southern-stream/preview.png",
+  "scope": "The mission frame combines shade, a raised grove, flowers, an eastern meadow and a southern stream. Distant Route 3 terrain, NPCs and parts of the cliff frame remain inherited and provisional."
+}

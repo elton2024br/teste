@@ -1,7 +1,7 @@
 {
   "scope": "Regression matrix for natural victories through all five habitats and the ending. Input-cycle spread, selected moves and HP at the last move selection are regression guards for the exercised deterministic strategies, not a certification of final balance or optimal play.",
   "result": "PASS",
-  "rom_sha1": "694d19be402a0a9ed2be28dc1fc87eee91f109a2",
+  "rom_sha1": "ea6dde0180950a49c99f3df5d00ed5db4cc2480f",
   "partners": ["capivagua", "ararafogo", "tatupedra"],
   "max_cycle_spread": 20,
   "min_remaining_health_percent": 25,
