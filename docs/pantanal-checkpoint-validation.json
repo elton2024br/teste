@@ -1,6 +1,6 @@
 {
-  "rom_sha1": "05db3b2f46980ce51a19783edc532fcf144add8f",
-  "route4_map_sha256": "ef79c728c29b05cad56a0a3e86a63e458d711334d7763cb7334c50930f907d0f",
+  "rom_sha1": "694d19be402a0a9ed2be28dc1fc87eee91f109a2",
+  "route4_map_sha256": "8ad117e1626ba5882c1fff37429ed674ee0b314f6c23370502371cc38c3f99d4",
   "result": "PASS",
   "builder": "tools/build_pantanal_checkpoint.py",
   "changed_cells": {
@@ -13,6 +13,31 @@
       "metatile": "0x12B",
       "count": 6,
       "area": "x=3 and x=8, y=8..10"
+    },
+    "western_flood": {
+      "metatiles": ["0x12B", "0x12C"],
+      "count": 33,
+      "area": "x=0..2, y=2..12"
+    },
+    "northern_channel": {
+      "metatiles": ["0x12B", "0x12C"],
+      "count": 24,
+      "area": "x=3..14, y=6..7"
+    },
+    "northern_lagoon": {
+      "metatiles": ["0x12B", "0x12C"],
+      "count": 20,
+      "area": "x=10..14, y=2..5"
+    },
+    "eastern_flowered_wetland": {
+      "metatiles": ["0x008", "0x004"],
+      "count": 18,
+      "area": "x=9..14, y=8..10"
+    },
+    "southern_lagoon": {
+      "metatiles": ["0x12B", "0x12C"],
+      "count": 12,
+      "area": "x=11..14, y=11..13"
     }
   },
   "preserved": {
@@ -23,16 +48,14 @@
   },
   "assertions": {
     "builder_idempotent": true,
-    "fresh_full_campaigns": 3,
+    "fresh_full_campaigns_current_hash": 3,
     "campaign_battles": 18,
     "all_five_stones_and_ending": true,
     "normal_save_continue_after_each_stage": true,
-    "intermediate_defeat_retries": 9,
-    "pantanal_defeat_retries": 3,
-    "final_boss_defeat_retries": 3,
+    "pantanal_defeat_retries_current_hash": 1,
     "visual_preview_reviewed": true
   },
   "rejected_candidate": "Metatile 0x00D looked like vegetation but has MB_TALL_GRASS behavior. A Capivagua Pantanal defeat/retry run encountered an unintended battle and returned home; this candidate was rejected and is not the reported PASS build.",
-  "preview": "docs/screenshots/pantanal-checkpoint/preview.png",
-  "scope": "The immediate campaign checkpoint is now a readable green island surrounded by water. The rest of Route 4, its cliffs, buildings, NPCs, music and broader layout remain inherited and provisional."
+  "preview": "docs/screenshots/pantanal-northern-lagoon/preview.png",
+  "scope": "The immediate campaign checkpoint is a readable green island surrounded by western, northern and southern water plus an eastern flowered wetland. The rest of Route 4, distant cliffs, NPCs, music and broader layout remain inherited and provisional."
 }
