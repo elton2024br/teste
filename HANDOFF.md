@@ -27,7 +27,7 @@ Na retomada de 2026-12-03, `main` estava limpa e sincronizada no commit `93bec87
 
 Build, gate e emulador não foram repetidos porque seriam verificações idênticas sobre os mesmos bytes. A candidata permanece congelada no SHA-1 `b5f652d5426d758d9005f522cbf94cadddd4c55d`; a execução termina cedo por bloqueio externo real. O próximo passo continua sendo receber, fora do Git, uma base FireRed Rev. 1 limpa e obtida legalmente para gerar/reaplicar o IPS, conferir o hash e então rodar uma campanha nova reconstruída.
 
-Janela observada desta execução: 2026-12-03 16:00–16:02 UTC.
+Janela observada desta execução: 2026-12-03 16:00–16:01 UTC.
 
 ## Candidata congelada aguardando base legal — rotina 48
 
