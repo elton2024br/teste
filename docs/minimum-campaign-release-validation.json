@@ -1,0 +1,73 @@
+{
+  "scope": "Source-build readiness gate for the minimum five-habitat campaign; this is not a certification of a finished game or a distributed ROM.",
+  "result": "PASS",
+  "candidate_guide": "docs/minimum-campaign-candidate.md",
+  "rom_sha1": "b5f652d5426d758d9005f522cbf94cadddd4c55d",
+  "rom_size_bytes": 16777216,
+  "clean_rebuild": {
+    "result": "PASS",
+    "command": "PATH=/workspace/deps-root/usr/bin:$PATH make -C pokefirered tidy && PATH=/workspace/deps-root/usr/bin:$PATH make -C pokefirered -j4 firered_rev1",
+    "reproduced_rom_sha1": "b5f652d5426d758d9005f522cbf94cadddd4c55d"
+  },
+  "source_gate": {
+    "command": "python3 tools/check_minimum_campaign_release.py",
+    "result": "PASS",
+    "validation_json_files_parsed": 51
+  },
+  "campaign": {
+    "fresh_partners": 3,
+    "battle_stages_per_partner": 6,
+    "campaign_battles": 18,
+    "five_stones_and_ending": true,
+    "save_continue_each_stage": true,
+    "max_cycle_spread": 10,
+    "minimum_remaining_health_percent": 37,
+    "pantanal_defeat_retries": 1,
+    "evidence": "docs/campaign-balance-validation.json and docs/pantanal-checkpoint-validation.json"
+  },
+  "maps": {
+    "route3_sha256": "77891139d0e83ca639a1252f2641281c449eaef962166067e5b03fa2287306f3",
+    "route4_sha256": "0d079bd40a8e8080226de22bfca780b3b5518564467dced5a4209bebf81d5e5e"
+  },
+  "repository": {
+    "tracked_gba": [
+      "pokefirered/data/mb_berry_fix.gba",
+      "pokefirered/data/mb_colosseum.gba",
+      "pokefirered/data/mb_ereader.gba"
+    ],
+    "tracked_save_or_state_files": [],
+    "built_rom_tracked": false
+  },
+  "critical_previews": {
+    "count": 8,
+    "png_files_present": true,
+    "visual_review": "PASS",
+    "paths": [
+      "docs/screenshots/intro/preview.png",
+      "docs/screenshots/cerrado-bloom/preview.png",
+      "docs/screenshots/caatinga-expanded-clearing/preview.png",
+      "docs/screenshots/atlantic-southern-stream/preview.png",
+      "docs/screenshots/pantanal-northern-lagoon/preview.png",
+      "docs/screenshots/rare-lands-lagoon/preview.png",
+      "docs/screenshots/campaign-epilogue/preview.png",
+      "docs/screenshots/sanctuary-village-return/preview.png"
+    ]
+  },
+  "distribution": {
+    "commercial_rom_included": false,
+    "ips_patch": "UNRUN",
+    "reason": "An IPS patch requires a user-supplied clean FireRed Rev. 1 ROM; no commercial base ROM is stored or fetched by this project.",
+    "ips_tool": {
+      "command": "python3 tests/test_build_ips.py -v",
+      "synthetic_tests": 7,
+      "result": "PASS",
+      "coverage": "create/apply round trips, long records, reserved EOF offset, RLE, size limits and malformed input; no commercial ROM used"
+    }
+  },
+  "limits": [
+    "Earlier prototype saves and cross-build emulator states are unsupported; start a new game.",
+    "Some distant maps, interface elements, music and secondary text remain inherited.",
+    "The deterministic emulator matrix is regression evidence, not final balance certification.",
+    "A downloadable patch is not yet validated because no clean commercial base ROM was supplied in this environment."
+  ]
+}
