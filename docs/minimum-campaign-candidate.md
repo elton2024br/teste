@@ -24,10 +24,12 @@ O SHA-1 aprovado para esta candidata é `b5f652d5426d758d9005f522cbf94cadddd4c55
 
 ```bash
 python3 tools/check_minimum_campaign_release.py
+python3 -O tools/check_minimum_campaign_release.py
+python3 tests/test_minimum_campaign_release.py -v
 python3 tests/test_build_ips.py -v
 ```
 
-O primeiro comando exige o build local aprovado, verifica as evidências da campanha, mapas, relatórios, capturas críticas e ausência de ROM completa ou saves no Git. O segundo usa somente dados sintéticos para testar criação e aplicação de IPS.
+Os dois primeiros comandos exigem o build local aprovado e verificam as evidências da campanha, mapas, relatórios, capturas críticas e ausência de ROM completa ou saves no Git, inclusive com otimizações do interpretador. Os testes seguintes cobrem as falhas do gate e usam somente dados sintéticos para criação e aplicação de IPS.
 
 ## Jogar
 

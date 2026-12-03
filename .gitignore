@@ -4,9 +4,12 @@
 !pokefirered/data/mb_colosseum.gba
 !pokefirered/data/mb_ereader.gba
 *.sav
+*.srm
+*.dsv
 *.state
-*.ss0
-*.ss1
+*.sgm
+*.sa1
+*.ss[0-9]
 *.deb
 *.zip
 *.elf

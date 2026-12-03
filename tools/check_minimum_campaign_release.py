@@ -17,7 +17,10 @@ ALLOWED_TRACKED_GBA = {
     "pokefirered/data/mb_colosseum.gba",
     "pokefirered/data/mb_ereader.gba",
 }
-FORBIDDEN_TRACKED_SUFFIXES = (".sav", ".state", ".ss0", ".ss1")
+FORBIDDEN_TRACKED_SUFFIXES = (
+    ".sav", ".srm", ".dsv", ".state", ".sgm", ".sa1",
+    *(f".ss{index}" for index in range(10)),
+)
 CRITICAL_PREVIEWS = (
     "docs/screenshots/intro/preview.png",
     "docs/screenshots/cerrado-bloom/preview.png",
@@ -28,6 +31,15 @@ CRITICAL_PREVIEWS = (
     "docs/screenshots/campaign-epilogue/preview.png",
     "docs/screenshots/sanctuary-village-return/preview.png",
 )
+
+
+class ReleaseCheckError(RuntimeError):
+    """Raised when a release-readiness invariant is not satisfied."""
+
+
+def require(condition: bool, detail: object) -> None:
+    if not condition:
+        raise ReleaseCheckError(str(detail))
 
 
 def digest(path: Path, algorithm: str) -> str:
@@ -52,6 +64,13 @@ def tracked_files() -> list[str]:
     return [entry.decode() for entry in result.stdout.split(b"\0") if entry]
 
 
+def forbidden_tracked_files(paths: list[str]) -> list[str]:
+    return sorted(
+        path for path in paths
+        if path.lower().endswith(FORBIDDEN_TRACKED_SUFFIXES)
+    )
+
+
 def check(rom: Path) -> dict:
     campaign_path = ROOT / "docs/campaign-balance-validation.json"
     pantanal_path = ROOT / "docs/pantanal-checkpoint-validation.json"
@@ -60,36 +79,75 @@ def check(rom: Path) -> dict:
     pantanal = load_json(pantanal_path)
     atlantic = load_json(atlantic_path)
 
-    assert rom.is_file(), rom
-    assert rom.stat().st_size == EXPECTED_ROM_SIZE, rom.stat().st_size
-    rom_sha1 = digest(rom, "sha1")
-    assert campaign["result"] == "PASS"
-    assert campaign["rom_sha1"] == rom_sha1
-    assert campaign["partners"] == ["capivagua", "ararafogo", "tatupedra"]
-    assert set(campaign["stages"]) == {
-        "mission", "second", "third", "fourth", "fifth", "ending"
-    }
-    assert all(
-        stage["spread"] <= campaign["max_cycle_spread"]
-        for stage in campaign["stages"].values()
+    require(rom.is_file(), f"ROM not found: {rom}")
+    require(
+        rom.stat().st_size == EXPECTED_ROM_SIZE,
+        f"Unexpected ROM size: {rom.stat().st_size}",
     )
-    assert campaign["minimum_observed_health"]["percent"] >= (
-        campaign["min_remaining_health_percent"]
+    rom_sha1 = digest(rom, "sha1")
+    require(campaign["result"] == "PASS", "Campaign report is not PASS.")
+    require(
+        campaign["rom_sha1"] == rom_sha1,
+        f"Campaign report hash does not match ROM: {rom_sha1}",
+    )
+    require(
+        campaign["partners"] == ["capivagua", "ararafogo", "tatupedra"],
+        f"Unexpected partner matrix: {campaign['partners']}",
+    )
+    require(
+        set(campaign["stages"]) == {
+            "mission", "second", "third", "fourth", "fifth", "ending"
+        },
+        f"Unexpected campaign stages: {sorted(campaign['stages'])}",
+    )
+    require(
+        all(
+            stage["spread"] <= campaign["max_cycle_spread"]
+            for stage in campaign["stages"].values()
+        ),
+        "A campaign stage exceeds the cycle-spread limit.",
+    )
+    require(
+        campaign["minimum_observed_health"]["percent"] >= (
+            campaign["min_remaining_health_percent"]
+        ),
+        "Campaign health is below the minimum threshold.",
     )
 
     route4 = ROOT / "pokefirered/data/layouts/Route4/map.bin"
-    assert pantanal["result"] == "PASS"
-    assert pantanal["rom_sha1"] == rom_sha1
-    assert pantanal["route4_map_sha256"] == digest(route4, "sha256")
-    assert pantanal["assertions"]["fresh_full_campaigns_current_hash"] == 3
-    assert pantanal["assertions"]["campaign_battles"] == 18
-    assert pantanal["assertions"]["all_five_stones_and_ending"] is True
-    assert pantanal["assertions"]["normal_save_continue_after_each_stage"] is True
-    assert pantanal["assertions"]["pantanal_defeat_retries_current_hash"] >= 1
+    require(pantanal["result"] == "PASS", "Pantanal report is not PASS.")
+    require(pantanal["rom_sha1"] == rom_sha1, "Pantanal report hash mismatch.")
+    require(
+        pantanal["route4_map_sha256"] == digest(route4, "sha256"),
+        "Route 4 hash mismatch.",
+    )
+    require(
+        pantanal["assertions"]["fresh_full_campaigns_current_hash"] == 3,
+        "Pantanal report does not cover three fresh campaigns.",
+    )
+    require(
+        pantanal["assertions"]["campaign_battles"] == 18,
+        "Pantanal report does not cover 18 campaign battles.",
+    )
+    require(
+        pantanal["assertions"]["all_five_stones_and_ending"] is True,
+        "Five stones and ending are not validated.",
+    )
+    require(
+        pantanal["assertions"]["normal_save_continue_after_each_stage"] is True,
+        "Save/Continue is not validated after each stage.",
+    )
+    require(
+        pantanal["assertions"]["pantanal_defeat_retries_current_hash"] >= 1,
+        "Pantanal defeat/retry is not validated on the current hash.",
+    )
 
     route3 = ROOT / "pokefirered/data/layouts/Route3/map.bin"
-    assert atlantic["result"] == "PASS"
-    assert atlantic["route3_map_sha256"] == digest(route3, "sha256")
+    require(atlantic["result"] == "PASS", "Atlantic Forest report is not PASS.")
+    require(
+        atlantic["route3_map_sha256"] == digest(route3, "sha256"),
+        "Route 3 hash mismatch.",
+    )
 
     validation_files = sorted((ROOT / "docs").glob("*-validation.json"))
     for validation_file in validation_files:
@@ -97,18 +155,24 @@ def check(rom: Path) -> dict:
 
     tracked = tracked_files()
     tracked_gba = sorted(path for path in tracked if path.lower().endswith(".gba"))
-    forbidden = sorted(
-        path for path in tracked
-        if path.lower().endswith(FORBIDDEN_TRACKED_SUFFIXES)
+    forbidden = forbidden_tracked_files(tracked)
+    require(
+        set(tracked_gba) <= ALLOWED_TRACKED_GBA,
+        f"Unexpected tracked GBA files: {tracked_gba}",
     )
-    assert set(tracked_gba) <= ALLOWED_TRACKED_GBA, tracked_gba
-    assert not forbidden, forbidden
-    assert "pokefirered/pokefirered_rev1.gba" not in tracked
+    require(not forbidden, f"Tracked save/state files: {forbidden}")
+    require(
+        "pokefirered/pokefirered_rev1.gba" not in tracked,
+        "Built ROM is tracked by Git.",
+    )
 
     for preview in CRITICAL_PREVIEWS:
         preview_path = ROOT / preview
-        assert preview_path.is_file(), preview
-        assert preview_path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), preview
+        require(preview_path.is_file(), f"Missing critical preview: {preview}")
+        require(
+            preview_path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"),
+            f"Invalid PNG signature: {preview}",
+        )
 
     return {
         "scope": (

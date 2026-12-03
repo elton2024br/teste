@@ -12,6 +12,11 @@
   "source_gate": {
     "command": "python3 tools/check_minimum_campaign_release.py",
     "result": "PASS",
+    "optimized_python_command": "python3 -O tools/check_minimum_campaign_release.py",
+    "optimized_python_result": "PASS",
+    "unit_test_command": "python3 tests/test_minimum_campaign_release.py -v",
+    "unit_tests": 3,
+    "unit_test_result": "PASS",
     "validation_json_files_parsed": 51
   },
   "campaign": {
@@ -36,7 +41,8 @@
       "pokefirered/data/mb_ereader.gba"
     ],
     "tracked_save_or_state_files": [],
-    "built_rom_tracked": false
+    "built_rom_tracked": false,
+    "forbidden_save_formats": [".sav", ".srm", ".dsv", ".state", ".sgm", ".sa1", ".ss0-.ss9"]
   },
   "critical_previews": {
     "count": 8,
